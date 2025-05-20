@@ -9,7 +9,7 @@ This repository provides a modular, step-by-step Slurm-based workflow for wholeâ
     - Builds FASTA index, constructs HISAT2 indexes.
 
 2. Read Alignment & Read Groups (modules/02_alignment)
-  - bismark_align.sh: Align bisulfite-converted reads with Bismark/Bowtie2 and output sorted BAM files.
+  - bismark_align.sh: Align bisulfite-converted reads with Bismark/HISAT2 and output sorted BAM files.
 
 3. Deduplication (modules/03_deduplication)
   - deduplicate.sh: Detect and remove PCR duplicates using Bismarkâ€™s deduplication utility.

@@ -1,4 +1,4 @@
-# WGBS-analysis
+# WGBS Analysis Pipeline
 
 This repository provides a modular, step-by-step Slurm-based workflow for whole‑genome bisulfite sequencing (WGBS) analysis using Bismark and MethylKit. It is designed to be flexible, reproducible, and easy to extend.
 

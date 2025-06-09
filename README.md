@@ -4,7 +4,11 @@ This repository provides a modular, step-by-step Slurm-based workflow for wholeâ
 
 ## Core Steps & Modules
 
-1. Reference Genome Preparation (modules/01_reference)
+0. QC
+   - Trimgalore
+   - multiQC
+
+2. Reference Genome Preparation (modules/01_reference)
   - index_reference.sh: Prepare bisulfite-aware reference index with Bismark and HISAT2.
     - Builds FASTA index, constructs HISAT2 indexes.
 

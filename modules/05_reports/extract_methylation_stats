@@ -1,0 +1,32 @@
+#!/bin/bash
+
+# Header for the output table
+echo -e "File\tCpG Methylation\tCHG Methylation\tCHH Methylation"
+
+# Loop through files 0001 to 0040 with zero-padding
+for i in $(seq -w 0001 0040); do
+  filename="HPET103-${i}_R1_combined_val_1_bismark_hisat2_pe.deduplicated_splitting_report.txt"
+
+  # Check if file exists to avoid errors
+  if [[ -f "$filename" ]]; then
+    # Extract last three lines
+    last_lines=$(tail -n 3 "$filename")
+
+    # Debug: Print the last three lines
+    echo "Debug: File $filename's last three lines:"
+    echo "$last_lines"
+
+    # Extract methylation percentages
+    methylation_cpg=$(echo "$last_lines" | grep "CpG context" | awk '{print $(NF)}')
+    methylation_chg=$(echo "$last_lines" | grep "CHG context" | awk '{print $(NF)}')
+    methylation_chh=$(echo "$last_lines" | grep "CHH context" | awk '{print $(NF)}')
+
+    # Debug: Print extracted values
+    echo "Debug: CpG: $methylation_cpg, CHG: $methylation_chg, CHH: $methylation_chh"
+
+    # Output in required table format
+    echo -e "$filename\t$methylation_cpg\t$methylation_chg\t$methylation_chh"
+  else
+    echo "File $filename does not exist."
+  fi
+done

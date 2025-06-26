@@ -25,5 +25,9 @@ This repository provides a modular, step-by-step Slurm-based workflow for whole�
   - coverage_report.sh: Summarize per-sample coverage statistics (e.g., count of CpG sites ≥10×).
 
 6. Differential Methylation Analysis (modules/06_diff_methylation)
-  - diff_methylation.R: Identify differentially methylated regions using methylKit in R.
+  - step0: Setup differential methylation
+  - step1: Methylation QC
+  - step2: Methylation filtering
+  - step3: Annotate CpGs
+  - step3b: Alternative analysis with DMRs
 
